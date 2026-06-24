@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  /* next-mdx-remote requires transpilation when using Turbopack */
+  transpilePackages: ["next-mdx-remote"],
 };
 
 export default nextConfig;

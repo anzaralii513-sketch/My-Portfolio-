@@ -1,0 +1,117 @@
+---
+title: "Next.js Tips I Wish I Knew Earlier"
+date: "2026-03-10"
+excerpt: "Practical lessons from shipping several Next.js App Router projects — server components, caching, metadata, and the patterns that actually matter in production."
+tags: ["Next.js", "React", "Performance", "Tips"]
+---
+
+I've shipped five Next.js projects in the past two years — ranging from a simple portfolio to a multi-tenant SaaS. These are the things I wish someone had told me when I started with the App Router.
+
+## Default to Server Components
+
+The App Router makes every component a Server Component by default. That's a feature, not a quirk. Before reaching for `"use client"`, ask: does this component need state, browser APIs, or event listeners? If not, keep it on the server.
+
+The payoff is real — your client bundle shrinks, the server can read databases directly, and you get automatic streaming for free.
+
+```tsx
+// No "use client" needed — this runs entirely on the server
+export default async function ProjectList() {
+  const projects = await db.query.projects.findMany(); // direct DB call
+
+  return (
+    <ul>
+      {projects.map((p) => (
+        <li key={p.id}>{p.name}</li>
+      ))}
+    </ul>
+  );
+}
+```
+
+## `params` is Now a Promise
+
+This changed in Next.js 15+ and will burn you if you're following old tutorials. Dynamic route `params` are now asynchronous:
+
+```tsx
+// ❌ Old way — breaks in Next.js 15+
+export default function Page({ params }: { params: { slug: string } }) {
+  return <h1>{params.slug}</h1>;
+}
+
+// ✅ New way — await the params
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  return <h1>{slug}</h1>;
+}
+```
+
+The same applies to `generateMetadata` — both functions receive `params` as a Promise.
+
+## Layout Caching is Aggressive
+
+Layouts in Next.js are cached across navigations. This means if you fetch user data in a layout and the user logs out on a page, the layout still shows the stale user until a full page reload.
+
+The fix: put auth-sensitive data in a Server Component *inside the page*, not in the layout. Or use `revalidatePath` / `revalidateTag` to bust the cache explicitly.
+
+## `generateMetadata` is Your Best SEO Tool
+
+Most developers slap a static `metadata` export on every page and call it done. But `generateMetadata` can be dynamic — and for content-driven pages, it's essential:
+
+```tsx
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPost(slug);
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: "article",
+    },
+  };
+}
+```
+
+Next.js deduplicates the `getPost` fetch between `generateMetadata` and the page itself — so you're not paying for two round-trips.
+
+## Use `loading.tsx` for Real Perceived Performance
+
+A `loading.tsx` file drops a Suspense boundary around the entire page route. The layout renders immediately while the page data loads, which makes navigation feel instant even when you're hitting a database:
+
+```
+app/
+  projects/
+    loading.tsx  ← skeleton UI
+    page.tsx     ← actual content
+```
+
+Keep `loading.tsx` simple — a skeleton that matches the page layout, not a spinner in the middle of the screen.
+
+## Route Handlers Don't Need a Framework
+
+For simple API endpoints (webhooks, contact forms, cron jobs), Next.js Route Handlers are all you need. You don't need Express or Hono unless you're building a standalone API.
+
+```ts
+// app/api/contact/route.ts
+export async function POST(req: Request) {
+  const body = await req.json();
+  // validate, send email, return response
+  return Response.json({ ok: true });
+}
+```
+
+The Web `Request` / `Response` APIs are standard now — your Route Handler code is portable to any edge runtime.
+
+---
+
+The App Router has a steeper learning curve than the Pages Router, but once it clicks, you'll wonder how you shipped anything without server components. Start with the [official docs](https://nextjs.org/docs) and trust the defaults — they're usually right.

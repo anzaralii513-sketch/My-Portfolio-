@@ -1,0 +1,72 @@
+---
+title: "How I Built a Bakery ERP System with Next.js and PostgreSQL"
+date: "2025-08-20"
+excerpt: "A deep dive into building a full production ERP for a local bakery — from database schema design to real-time inventory tracking, multi-tenant auth, and PDF invoice generation."
+tags: ["Next.js", "PostgreSQL", "Prisma", "Full Stack"]
+---
+
+When a local bakery approached me about digitising their paper-based operations, I thought it would be a two-week job. Six weeks later I had shipped a full ERP covering inventory, order management, production scheduling, and automated invoicing. Here's what I learned.
+
+## The Problem
+
+The bakery was running everything on paper and WhatsApp messages. Orders would come in, someone would manually check stock levels, production was tracked on a whiteboard, and invoicing meant printing PDFs from a Word template. The whole thing fell apart the moment a key staff member was sick.
+
+The owner needed:
+
+- Real-time inventory that depleted automatically as orders were placed
+- A production schedule that calculated ingredient requirements from pending orders
+- Automatic PDF invoices sent to clients
+- Role-based access — owners see everything, staff only see their queue
+
+## Schema Design
+
+Getting the schema right upfront saved me enormous pain. The core tables:
+
+```sql
+-- Products are what you sell (croissant, sourdough, etc.)
+-- Ingredients are raw materials (flour, butter, yeast)
+-- Recipes link products to ingredients with quantities
+
+orders → order_items → products
+order_items → (triggers inventory depletion via Prisma middleware)
+products → recipe_ingredients → ingredients
+```
+
+The key insight: **never store derived inventory totals**. Instead, compute stock level as `initial_stock - sum(depleted)` where `depleted` is a log table. This gives you a full audit trail and eliminates update conflicts under concurrent writes.
+
+## Multi-Tenant Architecture
+
+The bakery has two locations. Rather than running two deployments, I used PostgreSQL row-level security (RLS) to isolate data per tenant:
+
+```sql
+ALTER TABLE orders ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY tenant_isolation ON orders
+  USING (tenant_id = current_setting('app.tenant_id')::uuid);
+```
+
+Prisma sets `app.tenant_id` on every connection from the Next.js middleware. This means even if I forget a `where: { tenantId }` clause, the database rejects the query. Defence in depth.
+
+## Production Scheduling
+
+Every night at midnight (via a Vercel Cron job), the system runs:
+
+1. Fetch all orders due in the next 48 hours
+2. For each order, look up the recipe for each item
+3. Aggregate ingredient requirements
+4. Check current stock levels
+5. Email the production manager a daily prep list
+
+This was the feature the owner loved most — they went from a morning WhatsApp chain to a single email with exactly what they needed to produce.
+
+## What I'd Do Differently
+
+**Use Drizzle ORM instead of Prisma.** Prisma's schema-first approach is great for greenfield, but the generated client added 40 MB to the cold start and RLS required raw SQL anyway. Drizzle is lighter and lets you write SQL directly when you need to.
+
+**Add optimistic locking earlier.** When two staff members place orders at the same moment, you can temporarily over-promise on stock. I added a `version` column and `SELECT FOR UPDATE` too late — two weeks after launch.
+
+## Result
+
+The bakery went from 2–3 order errors per week to zero in the first month. The owner now has a dashboard showing revenue by product, top clients, and stock-level warnings. The whole system has been running in production since January 2025 with zero downtime.
+
+If you're thinking of building something similar, start with the schema. Get it right before you write a single React component.
