@@ -7,9 +7,10 @@ export function CursorGlow() {
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    /* Only enable on pointer: fine (real mouse, not touch) */
-    const mq = window.matchMedia("(pointer: fine)");
-    if (!mq.matches) return;
+    /* Only enable on real mouse — skip touch devices and users who prefer reduced motion */
+    const mq      = window.matchMedia("(pointer: fine)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!mq.matches || reduced.matches) return;
     setEnabled(true);
 
     /* Update position directly via DOM to avoid React re-renders */
@@ -33,9 +34,11 @@ export function CursorGlow() {
       <div
         ref={glowRef}
         /* Start off-screen so there's no flash at 0,0 on mount */
-        style={{ transform: "translate(-9999px, -9999px)" }}
+        style={{
+          transform: "translate(-9999px, -9999px)",
+          background: "radial-gradient(circle, var(--glow-primary) 0%, transparent 70%)",
+        }}
         className="absolute -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full
-          bg-[radial-gradient(circle,oklch(0.72_0.18_193/0.07)_0%,transparent_70%)]
           transition-[opacity] duration-300"
       />
     </div>

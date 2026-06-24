@@ -78,9 +78,11 @@ export default async function BlogPostPage({
         <div className="container-narrow">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground
+              transition-colors hover:text-primary
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" aria-hidden="true" />
             All posts
           </Link>
         </div>
@@ -91,11 +93,14 @@ export default async function BlogPostPage({
         <div className="container-narrow">
 
           {/* Header */}
-          <header className="mb-10 border-b border-border pb-8">
+          <header className="mb-10 pb-8"
+            style={{
+              borderBottom: "1px solid oklch(0.558 0.258 272 / 0.15)",
+            }}>
             {/* Meta */}
             <div className="mb-4 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-              <span className="flex items-center gap-1">
-                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="flex items-center gap-1.5">
+                <Calendar className="h-3.5 w-3.5 text-primary/70" aria-hidden="true" />
                 <time dateTime={frontmatter.date}>
                   {new Date(frontmatter.date).toLocaleDateString("en-US", {
                     year:  "numeric",
@@ -104,8 +109,8 @@ export default async function BlogPostPage({
                   })}
                 </time>
               </span>
-              <span className="flex items-center gap-1">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5 text-primary/70" aria-hidden="true" />
                 {rt}
               </span>
             </div>
@@ -125,7 +130,10 @@ export default async function BlogPostPage({
               <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tags">
                 {frontmatter.tags.map((tag) => (
                   <li key={tag}>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                    <span className="inline-flex items-center gap-1.5 rounded-full
+                      border border-primary/20
+                      bg-gradient-to-r from-primary/10 to-violet/10
+                      px-3 py-1 text-xs font-medium text-primary">
                       <Tag className="h-3 w-3" aria-hidden="true" />
                       {tag}
                     </span>
@@ -148,9 +156,11 @@ export default async function BlogPostPage({
           <footer className="mt-14 border-t border-border pt-8">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary
+                transition-colors hover:text-primary/80
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
             >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" aria-hidden="true" />
               Back to all posts
             </Link>
           </footer>

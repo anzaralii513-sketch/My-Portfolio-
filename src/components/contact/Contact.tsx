@@ -120,8 +120,20 @@ export function Contact() {
     : { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
 
   return (
-    <section id="contact" className="section-padding bg-muted/40 dark:bg-muted/10">
-      <div className="container-narrow">
+    <section id="contact" className="relative section-padding bg-background overflow-hidden">
+      {/* Decorative ambient glows — pointer-events-none, aria-hidden */}
+      <div
+        className="pointer-events-none absolute left-0 top-0 h-[500px] w-[500px] opacity-40"
+        style={{ background: "radial-gradient(ellipse at 10% 20%, var(--glow-primary), transparent 60%)" }}
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute bottom-0 right-0 h-[400px] w-[400px] opacity-30"
+        style={{ background: "radial-gradient(ellipse at 90% 80%, var(--glow-secondary), transparent 60%)" }}
+        aria-hidden="true"
+      />
+
+      <div className="container-narrow relative">
 
         <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={VP}>
           <SectionHeading
@@ -156,10 +168,17 @@ export function Contact() {
                     aria-label={label}
                     className="group flex items-center gap-3 text-muted-foreground transition-colors hover:text-primary"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl
+                      bg-gradient-to-br from-primary/10 to-violet/10 text-primary
+                      transition-all duration-300
+                      group-hover:from-primary/20 group-hover:to-violet/20
+                      group-hover:shadow-[0_0_16px_var(--glow-primary)]">
                       <Icon className="h-4 w-4" />
                     </span>
-                    <span className="text-sm">{text}</span>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-primary/60">{label}</p>
+                      <p className="text-sm text-foreground">{text}</p>
+                    </div>
                   </a>
                 </li>
               ))}
@@ -174,7 +193,11 @@ export function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-all hover:border-primary/40 hover:text-primary"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl
+                    border border-border bg-card/50 text-muted-foreground
+                    transition-all duration-200
+                    hover:border-primary/40 hover:bg-primary/5 hover:text-primary
+                    hover:shadow-[0_0_12px_var(--glow-primary)]"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -182,7 +205,7 @@ export function Contact() {
             </motion.div>
           </motion.div>
 
-          {/* ── Right: form ── */}
+          {/* ── Right: form inside glass card ── */}
           <motion.div
             className="lg:col-span-3"
             variants={fadeUp}
@@ -190,6 +213,7 @@ export function Contact() {
             whileInView="visible"
             viewport={VP}
           >
+            <div className="glass-card rounded-2xl p-6 sm:p-8">
             <form
               onSubmit={handleSubmit(onSubmit)}
               noValidate
@@ -227,7 +251,7 @@ export function Contact() {
                     aria-invalid={!!errors.name}
                     aria-describedby={errors.name ? "name-error" : undefined}
                     placeholder="Anzar Ali"
-                    className="h-10"
+                    className="h-10 bg-background/60 dark:bg-background/40"
                     {...register("name")}
                   />
                 </Field>
@@ -245,7 +269,7 @@ export function Contact() {
                     aria-invalid={!!errors.email}
                     aria-describedby={errors.email ? "email-error" : undefined}
                     placeholder="you@example.com"
-                    className="h-10"
+                    className="h-10 bg-background/60 dark:bg-background/40"
                     {...register("email")}
                   />
                 </Field>
@@ -264,7 +288,7 @@ export function Contact() {
                   aria-invalid={!!errors.subject}
                   aria-describedby={errors.subject ? "subject-error" : undefined}
                   placeholder="What's this about?"
-                  className="h-10"
+                  className="h-10 bg-background/60 dark:bg-background/40"
                   {...register("subject")}
                 />
               </Field>
@@ -293,6 +317,8 @@ export function Contact() {
                 className={cn(
                   buttonVariants({ size: "lg" }),
                   "w-full gap-2 sm:w-auto",
+                  "shadow-[0_0_16px_var(--glow-primary)] transition-shadow duration-200",
+                  "hover:shadow-[0_0_28px_var(--glow-primary)]",
                   isSubmitting && "cursor-not-allowed opacity-70",
                 )}
                 aria-busy={isSubmitting}
@@ -310,6 +336,7 @@ export function Contact() {
                 )}
               </button>
             </form>
+            </div>
           </motion.div>
 
         </div>
@@ -317,6 +344,7 @@ export function Contact() {
     </section>
   );
 }
+
 
 /* ─── Accessible field wrapper ─── */
 function Field({

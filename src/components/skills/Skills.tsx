@@ -1,9 +1,10 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants, type TargetAndTransition } from "framer-motion";
 import { Code2, Server, Database, Sparkles, Wrench } from "lucide-react";
 import type { FC, SVGProps } from "react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { SkillMarquee } from "@/components/ui/SkillMarquee";
 import { skillGroups } from "@/data/skills";
 
 type Icon = FC<SVGProps<SVGSVGElement> & { className?: string }>;
@@ -22,6 +23,11 @@ const VP   = { once: true, margin: "-60px" as const };
 export function Skills() {
   const reduced = useReducedMotion();
 
+  /* Split skills across two marquee rows for the opposing-direction effect */
+  const row1 = [...skillGroups[0].skills, ...skillGroups[1].skills];          // Frontend + Backend
+  const row2 = [...skillGroups[2].skills, ...skillGroups[3].skills, ...skillGroups[4].skills]; // DB + AI + Tools
+
+  /* ── Framer Motion variants ── */
   const heading: Variants = reduced
     ? { hidden: {}, visible: {} }
     : {
@@ -43,6 +49,10 @@ export function Skills() {
         visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
       };
 
+  const lift: TargetAndTransition = reduced
+    ? {}
+    : { y: -4, transition: { duration: 0.22, ease: [0.16, 1, 0.3, 1] } };
+
   return (
     <section id="skills" className="section-padding bg-muted/40 dark:bg-muted/10">
       <div className="container-narrow">
@@ -56,7 +66,15 @@ export function Skills() {
           />
         </motion.div>
 
-        {/* Grid */}
+        {/* ── Dual-row animated marquee ──
+            aria-hidden: same skills are accessible in the category cards below.
+            Row 1 scrolls left, Row 2 scrolls right — classic SaaS premium pattern. */}
+        <div className="mb-16 space-y-3" aria-hidden="true">
+          <SkillMarquee skills={row1} direction="left"  duration={32} />
+          <SkillMarquee skills={row2} direction="right" duration={40} />
+        </div>
+
+        {/* ── Category cards ── */}
         <motion.div
           className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
           variants={container}
@@ -70,21 +88,37 @@ export function Skills() {
               <motion.article
                 key={group.category}
                 variants={card}
-                className="group rounded-2xl border border-border bg-card p-6 transition-all duration-200 hover:border-primary/40 hover:shadow-md"
+                whileHover={lift}
+                className="group rounded-2xl border border-border bg-card p-6
+                  transition-all duration-300
+                  hover:border-primary/30
+                  hover:shadow-[0_4px_24px_var(--glow-primary)]"
               >
                 {/* Header */}
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary/15">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl
+                    bg-gradient-to-br from-primary/10 to-violet/10 text-primary
+                    transition-all duration-300
+                    group-hover:from-primary/20 group-hover:to-violet/20
+                    group-hover:shadow-[0_0_16px_var(--glow-primary)]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <h3 className="font-heading font-semibold">{group.category}</h3>
                 </div>
 
                 {/* Skill chips */}
-                <ul className="flex flex-wrap gap-2" role="list" aria-label={`${group.category} skills`}>
+                <ul
+                  className="flex flex-wrap gap-2"
+                  role="list"
+                  aria-label={`${group.category} skills`}
+                >
                   {group.skills.map((skill) => (
                     <li key={skill.name}>
-                      <span className="inline-block rounded-md border border-border bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary">
+                      <span className="inline-block cursor-default select-none rounded-full
+                        border border-border bg-secondary
+                        px-3 py-1 text-xs font-medium text-secondary-foreground
+                        transition-all duration-200
+                        hover:border-primary/40 hover:bg-primary/10 hover:text-primary">
                         {skill.name}
                       </span>
                     </li>

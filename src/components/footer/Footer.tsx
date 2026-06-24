@@ -37,20 +37,31 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-background">
+    <footer className="relative bg-background">
+      {/* Gradient separator — indigo → violet → transparent */}
+      <div
+        className="h-px w-full"
+        style={{
+          background:
+            "linear-gradient(to right, transparent, oklch(0.558 0.258 272 / 0.4) 30%, oklch(0.623 0.195 291 / 0.4) 70%, transparent)",
+        }}
+        aria-hidden="true"
+      />
+
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
-          {/* Brand */}
+
+          {/* Brand — gradient "A" matches the navbar logo */}
           <Link
             href="/"
-            className="font-heading font-bold text-base tracking-tight hover:text-primary transition-colors"
+            className="font-heading font-bold text-base tracking-tight transition-colors hover:opacity-80"
             aria-label="Home"
           >
-            <span className="text-brand">A</span>nzar Ali
+            <span className="animated-gradient-text">A</span>nzar Ali
           </Link>
 
-          {/* Social links */}
-          <ul className="flex items-center gap-4" role="list" aria-label="Social links">
+          {/* Social links — glass pill buttons */}
+          <ul className="flex items-center gap-2" role="list" aria-label="Social links">
             {socialLinks.map(({ href, label, Icon }) => (
               <li key={label}>
                 <a
@@ -58,9 +69,14 @@ export function Footer() {
                   target={href.startsWith("mailto") ? undefined : "_blank"}
                   rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
                   aria-label={label}
-                  className="text-muted-foreground hover:text-primary transition-colors p-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg
+                    border border-border/60 bg-card/50 text-muted-foreground
+                    transition-all duration-200
+                    hover:border-primary/40 hover:bg-primary/5 hover:text-primary
+                    hover:shadow-[0_0_10px_var(--glow-primary)]
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <Icon className="w-5 h-5" />
+                  <Icon className="w-4 h-4" />
                 </a>
               </li>
             ))}

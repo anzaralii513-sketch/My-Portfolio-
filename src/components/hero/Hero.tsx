@@ -6,6 +6,9 @@ import { ArrowRight, Download, Mail, ChevronDown } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { buttonVariants } from "@/components/ui/button";
 import { HeroFallback } from "./HeroFallback";
+import { GradientMesh } from "@/components/ui/GradientMesh";
+import { AnimatedGradientText } from "@/components/ui/AnimatedGradientText";
+import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { siteConfig, GITHUB_URL, LINKEDIN_URL, EMAIL } from "@/data/site";
 import { cn } from "@/lib/utils";
@@ -69,13 +72,28 @@ export function Hero() {
 
   return (
     <section
-      className="relative min-h-[100svh] flex items-center overflow-hidden"
+      className="relative min-h-[100svh] flex items-center overflow-hidden bg-grid"
       aria-labelledby="hero-heading"
     >
-      {/* ── Visual layer ── */}
+      {/* ── Layer 0: ambient gradient mesh blobs (GPU-only, reduced-motion off via CSS) ── */}
+      <GradientMesh />
 
-      {/* Fallback covers the full background on mobile / reduced-motion */}
+      {/* ── Layer 1: visual background ── */}
+
+      {/* CSS fallback — covers full background on mobile / reduced-motion */}
       {!show3D && <HeroFallback />}
+
+      {/* Top-right radial glow — behind 3D scene, adds depth on desktop */}
+      {show3D && (
+        <div
+          className="pointer-events-none absolute right-0 top-0 h-[70%] w-[55%]"
+          style={{
+            background:
+              "radial-gradient(ellipse at 80% 15%, var(--glow-secondary) 0%, transparent 65%)",
+          }}
+          aria-hidden="true"
+        />
+      )}
 
       {/* 3D canvas — right portion of viewport, transparent so bg shows through */}
       {show3D && (
@@ -95,7 +113,7 @@ export function Hero() {
         />
       )}
 
-      {/* ── Content ── */}
+      {/* ── Layer 2: content ── */}
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24 pt-28 lg:pt-32">
         <motion.div
           className="max-w-xl"
@@ -103,25 +121,26 @@ export function Hero() {
           initial="hidden"
           animate="visible"
         >
-          {/* Availability badge */}
+          {/* Availability badge — glass pill with animated ping dot */}
           <motion.div variants={item} className="mb-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-1.5 text-sm font-medium text-primary">
-              <span
-                className="h-2 w-2 rounded-full bg-primary animate-pulse"
-                aria-hidden="true"
-              />
+            <span className="inline-flex items-center gap-2 glass-card rounded-full px-4 py-1.5 text-sm font-medium text-primary">
+              {/* Ping dot — collapses to static when reduced motion is preferred */}
+              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+              </span>
               Available for opportunities
             </span>
           </motion.div>
 
-          {/* Name */}
+          {/* Name — animated indigo → violet → violet-light gradient */}
           <motion.h1
             id="hero-heading"
             variants={item}
             className="mb-4 font-heading text-5xl font-bold leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl"
           >
             Hi, I&apos;m{" "}
-            <span className="text-primary">Anzar Ali</span>
+            <AnimatedGradientText>Anzar Ali</AnimatedGradientText>
           </motion.h1>
 
           {/* Title */}
@@ -140,33 +159,39 @@ export function Hero() {
             {siteConfig.tagline}
           </motion.p>
 
-          {/* CTAs */}
+          {/* CTAs — wrapped in MagneticButton for subtle hover pull */}
           <motion.div
             variants={item}
             className="mb-10 flex flex-wrap items-center gap-3"
           >
-            <Link
-              href="/projects"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "gap-2 px-6 h-11 text-sm font-medium"
-              )}
-            >
-              View Projects
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <a
-              href="/resume.pdf"
-              download
-              aria-label="Download CV as PDF"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "gap-2 px-6 h-11 text-sm font-medium"
-              )}
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              Download CV
-            </a>
+            <MagneticButton>
+              <Link
+                href="/projects"
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "gap-2 px-6 h-11 text-sm font-medium",
+                  "shadow-[0_0_20px_var(--glow-primary)] hover:shadow-[0_0_32px_var(--glow-primary)] transition-shadow"
+                )}
+              >
+                View Projects
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </MagneticButton>
+
+            <MagneticButton>
+              <a
+                href="/resume.pdf"
+                download
+                aria-label="Download CV as PDF"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "gap-2 px-6 h-11 text-sm font-medium"
+                )}
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Download CV
+              </a>
+            </MagneticButton>
           </motion.div>
 
           {/* Social row */}
@@ -179,7 +204,11 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="text-muted-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+              className={cn(
+                "text-muted-foreground hover:text-primary transition-colors",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded",
+                "hover:drop-shadow-[0_0_8px_var(--glow-primary)]"
+              )}
             >
               <GitHubIcon className="h-5 w-5" />
             </a>
@@ -188,14 +217,22 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="text-muted-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+              className={cn(
+                "text-muted-foreground hover:text-primary transition-colors",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded",
+                "hover:drop-shadow-[0_0_8px_var(--glow-primary)]"
+              )}
             >
               <LinkedInIcon className="h-5 w-5" />
             </a>
             <a
               href={`mailto:${EMAIL}`}
               aria-label="Send email"
-              className="text-muted-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+              className={cn(
+                "text-muted-foreground hover:text-primary transition-colors",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded",
+                "hover:drop-shadow-[0_0_8px_var(--glow-primary)]"
+              )}
             >
               <Mail className="h-5 w-5" aria-hidden="true" />
             </a>

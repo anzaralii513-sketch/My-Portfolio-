@@ -65,7 +65,12 @@ export function FeaturedProjects() {
         >
           <Link
             href="/projects"
-            className={cn(buttonVariants({ variant: "outline" }), "gap-2")}
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "gap-2 border-border/80 transition-all duration-200",
+              "hover:border-primary/50 hover:bg-primary/5 hover:text-primary",
+              "hover:shadow-[0_0_16px_var(--glow-primary)]",
+            )}
           >
             View All Projects
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

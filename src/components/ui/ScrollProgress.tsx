@@ -1,24 +1,29 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function ScrollProgress() {
-  const barRef = useRef<HTMLDivElement>(null);
+  const barRef   = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(false);
 
   useEffect(() => {
+    /* Don't render the bar when user prefers reduced motion */
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setActive(true);
+
     function update() {
-      const scrolled  = window.scrollY;
-      const total     = document.documentElement.scrollHeight - window.innerHeight;
-      const progress  = total > 0 ? (scrolled / total) * 100 : 0;
-      if (barRef.current) {
-        barRef.current.style.width = `${progress}%`;
-      }
+      const scrolled = window.scrollY;
+      const total    = document.documentElement.scrollHeight - window.innerHeight;
+      const pct      = total > 0 ? (scrolled / total) * 100 : 0;
+      if (barRef.current) barRef.current.style.width = `${pct}%`;
     }
 
     window.addEventListener("scroll", update, { passive: true });
     update();
     return () => window.removeEventListener("scroll", update);
   }, []);
+
+  if (!active) return null;
 
   return (
     <div
@@ -27,8 +32,12 @@ export function ScrollProgress() {
     >
       <div
         ref={barRef}
-        className="h-full bg-primary transition-none"
-        style={{ width: "0%" }}
+        className="h-full transition-none will-change-[width]"
+        style={{
+          width: "0%",
+          background:
+            "linear-gradient(to right, oklch(0.558 0.258 272), oklch(0.623 0.195 291), oklch(0.696 0.196 295))",
+        }}
       />
     </div>
   );

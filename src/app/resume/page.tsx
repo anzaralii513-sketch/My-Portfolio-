@@ -18,7 +18,7 @@ export default function ResumePage() {
   return (
     <main>
       {/* ── Page hero ── */}
-      <div className="section-padding pb-0 bg-gradient-to-b from-primary/5 to-background">
+      <div className="section-padding pb-0 bg-gradient-to-b from-primary/8 via-violet/[0.04] to-background">
         <div className="container-narrow">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
 
@@ -53,7 +53,11 @@ export default function ResumePage() {
               href="/resume.pdf"
               download
               aria-label="Download résumé as PDF"
-              className={cn(buttonVariants({ size: "lg" }), "shrink-0 gap-2 self-start")}
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "shrink-0 gap-2 self-start",
+                "shadow-[0_0_16px_var(--glow-primary)] hover:shadow-[0_0_28px_var(--glow-primary)] transition-shadow duration-200",
+              )}
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               Download CV
@@ -90,7 +94,9 @@ export default function ResumePage() {
                       <ul className="flex flex-wrap gap-1.5">
                         {group.skills.map((skill) => (
                           <li key={skill.name}>
-                            <span className="inline-block rounded-md border border-border bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">
+                            <span className="inline-block cursor-default rounded-full border border-border bg-secondary
+                              px-2.5 py-0.5 text-xs font-medium text-secondary-foreground
+                              transition-all duration-200 hover:border-primary/40 hover:bg-primary/10 hover:text-primary">
                               {skill.name}
                             </span>
                           </li>
@@ -108,7 +114,8 @@ export default function ResumePage() {
                   <ul className="space-y-3">
                     {certifications.map((cert) => (
                       <li key={cert.id} className="flex items-start gap-2">
-                        <div className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                        <div className="mt-1 h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-primary to-violet
+                          shadow-[0_0_6px_var(--glow-primary)]" aria-hidden="true" />
                         <div>
                           <p className="text-sm font-medium leading-snug">
                             {cert.credentialUrl ? (
@@ -142,25 +149,35 @@ export default function ResumePage() {
               <section aria-labelledby="exp-heading">
                 <ResumeSection id="exp-heading" icon={<Calendar className="h-4 w-4" />} title="Experience" />
                 <div className="relative">
-                  {/* Connecting line */}
+                  {/* Glow connector — structural + blur layers (matches Experience.tsx) */}
                   <div
-                    className="absolute left-[0.6875rem] top-3 w-px bg-gradient-to-b from-primary/50 via-primary/20 to-transparent"
+                    className="absolute left-[0.6875rem] top-3"
                     style={{ height: "calc(100% - 1.5rem)" }}
                     aria-hidden="true"
-                  />
+                  >
+                    <div className="absolute inset-0 w-px bg-gradient-to-b from-primary/70 via-violet/40 to-transparent" />
+                    <div
+                      className="absolute inset-0 -translate-x-px w-[3px] bg-gradient-to-b from-primary/30 via-violet/20 to-transparent"
+                      style={{ filter: "blur(2px)" }}
+                    />
+                  </div>
 
                   <ul className="space-y-10">
                     {experience.map((item) => (
                       <li key={item.id} className="relative flex gap-6">
-                        {/* Dot */}
-                        <div className="relative z-10 mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-primary/40 bg-background">
-                          <div className="h-2 w-2 rounded-full bg-primary" />
+                        {/* Dot — gradient core + glow ring */}
+                        <div className="relative z-10 mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full
+                          border-2 border-primary/40 bg-background
+                          shadow-[0_0_0_2px_var(--glow-primary),0_0_8px_var(--glow-primary)]">
+                          <div className="h-2 w-2 rounded-full bg-gradient-to-br from-primary to-violet" />
                         </div>
                         {/* Content */}
                         <div className="flex-1 pb-0">
                           <div className="flex flex-wrap items-baseline gap-2">
                             <h3 className="font-heading text-base font-bold">{item.title}</h3>
-                            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">
+                            <span className="rounded-full border border-primary/20
+                              bg-gradient-to-r from-primary/10 to-violet/10
+                              px-2 py-0.5 text-xs font-bold text-primary">
                               {item.year}
                             </span>
                           </div>
@@ -182,9 +199,12 @@ export default function ResumePage() {
                     Education details coming soon.
                   </p>
                 ) : (
-                  <ul className="space-y-6">
+                  <ul className="space-y-4">
                     {education.map((edu) => (
-                      <li key={edu.id} className="rounded-xl border border-border bg-card p-5">
+                      <li key={edu.id} className="rounded-xl border border-border/80 bg-card p-5
+                        transition-all duration-300
+                        hover:border-primary/30
+                        hover:shadow-[0_4px_20px_var(--glow-primary)]">
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
                             <h3 className="font-heading font-bold">{edu.institution}</h3>
@@ -192,7 +212,9 @@ export default function ResumePage() {
                               {edu.degree} in {edu.field}
                             </p>
                           </div>
-                          <span className="shrink-0 rounded-full bg-primary/10 px-3 py-0.5 text-xs font-bold text-primary">
+                          <span className="shrink-0 rounded-full border border-primary/20
+                            bg-gradient-to-r from-primary/10 to-violet/10
+                            px-3 py-0.5 text-xs font-bold text-primary">
                             {edu.startYear}–{edu.endYear ?? "Present"}
                           </span>
                         </div>
@@ -247,11 +269,24 @@ function ResumeSection({
   title: string;
 }) {
   return (
-    <div className="mb-6 flex items-center gap-2 border-b border-border pb-3">
-      {icon && <span className="text-primary">{icon}</span>}
-      <h2 id={id} className="font-heading text-lg font-bold tracking-tight">
-        {title}
-      </h2>
+    <div className="mb-6">
+      <div className="mb-3 flex items-center gap-2">
+        {icon && (
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg
+            bg-gradient-to-br from-primary/15 to-violet/15 text-primary shrink-0">
+            {icon}
+          </span>
+        )}
+        <h2 id={id} className="font-heading text-lg font-bold tracking-tight">
+          {title}
+        </h2>
+      </div>
+      {/* Gradient separator line */}
+      <div
+        className="h-px"
+        style={{ background: "linear-gradient(to right, oklch(0.558 0.258 272 / 0.45), oklch(0.623 0.195 291 / 0.3), transparent)" }}
+        aria-hidden="true"
+      />
     </div>
   );
 }

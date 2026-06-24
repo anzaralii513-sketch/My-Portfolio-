@@ -111,6 +111,16 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
+        {/* Skip-to-content — visible only on keyboard focus */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[99999]
+            focus:rounded-lg focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm
+            focus:font-semibold focus:text-primary-foreground focus:shadow-lg
+            focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+        >
+          Skip to content
+        </a>
         <Providers>
           <Navbar />
           <main id="main-content" className="flex-1">

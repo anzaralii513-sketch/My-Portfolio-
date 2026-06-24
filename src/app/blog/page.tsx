@@ -35,14 +35,24 @@ export default function BlogPage() {
           {posts.length === 0 ? (
             <p className="text-center text-muted-foreground">No posts yet. Check back soon.</p>
           ) : (
-            <ul className="space-y-6" role="list">
+            <ul className="space-y-5" role="list">
               {posts.map((post) => (
                 <li key={post.slug}>
-                  <article className="group rounded-2xl border border-border bg-card p-6 transition-all duration-200 hover:border-primary/40 hover:shadow-md sm:p-8">
+                  <article className="group relative rounded-2xl border border-border bg-card p-6 sm:p-8
+                    transition-all duration-300
+                    hover:border-primary/40
+                    hover:shadow-[0_4px_28px_var(--glow-primary)]">
+                    {/* Subtle top-left corner glow on hover */}
+                    <div
+                      className="pointer-events-none absolute left-0 top-0 h-32 w-32 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                      style={{ background: "radial-gradient(ellipse at 10% 10%, var(--glow-primary), transparent 70%)" }}
+                      aria-hidden="true"
+                    />
+
                     {/* Meta row */}
                     <div className="mb-3 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="flex items-center gap-1.5">
+                        <Calendar className="h-3.5 w-3.5 text-primary/60" aria-hidden="true" />
                         <time dateTime={post.date}>
                           {new Date(post.date).toLocaleDateString("en-US", {
                             year: "numeric",
@@ -52,15 +62,15 @@ export default function BlogPage() {
                         </time>
                       </span>
                       {post.readingTime && (
-                        <span className="flex items-center gap-1">
-                          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span className="flex items-center gap-1.5">
+                          <Clock className="h-3.5 w-3.5 text-primary/60" aria-hidden="true" />
                           {post.readingTime}
                         </span>
                       )}
                     </div>
 
                     {/* Title */}
-                    <h2 className="mb-2 font-heading text-xl font-bold tracking-tight transition-colors group-hover:text-primary sm:text-2xl">
+                    <h2 className="mb-2 font-heading text-xl font-bold tracking-tight transition-colors duration-200 group-hover:text-primary sm:text-2xl">
                       <Link href={`/blog/${post.slug}`} className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded">
                         {post.title}
                       </Link>
@@ -77,7 +87,10 @@ export default function BlogPage() {
                         <ul className="flex flex-wrap gap-1.5" aria-label="Tags">
                           {post.tags.map((tag) => (
                             <li key={tag}>
-                              <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+                              <span className="inline-flex items-center gap-1 rounded-full
+                                border border-primary/20
+                                bg-gradient-to-r from-primary/10 to-violet/10
+                                px-2.5 py-0.5 text-xs font-medium text-primary">
                                 <Tag className="h-3 w-3" aria-hidden="true" />
                                 {tag}
                               </span>
@@ -87,11 +100,13 @@ export default function BlogPage() {
                       )}
                       <Link
                         href={`/blog/${post.slug}`}
-                        className="flex items-center gap-1 text-sm font-medium text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                        className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-primary
+                          transition-colors hover:text-primary/80
+                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
                         aria-label={`Read ${post.title}`}
                       >
                         Read more
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5" aria-hidden="true" />
                       </Link>
                     </div>
                   </article>

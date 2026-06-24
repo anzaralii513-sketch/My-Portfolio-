@@ -5,8 +5,8 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { AdaptiveDpr, PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
 
-/* ─── Brand teal that mirrors oklch(0.72 0.18 193) ─── */
-const BRAND_TEAL = new THREE.Color("#00c9b1");
+/* ─── Brand colors — mirrors --violet and --indigo tokens ─── */
+const BRAND_VIOLET = new THREE.Color("#8B5CF6");
 const ACCENT_INDIGO = new THREE.Color("#6366f1");
 
 /* ─── Deterministic Fibonacci-sphere spread ─── */
@@ -27,7 +27,13 @@ function buildParticleData(count: number) {
 }
 
 /* ─── Instanced particle field ─── */
-function ParticleField({ count = 120, color = BRAND_TEAL }: { count?: number; color?: THREE.Color }) {
+function ParticleField({
+  count = 100,
+  color = BRAND_VIOLET,
+}: {
+  count?: number;
+  color?: THREE.Color;
+}) {
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const dummy = useMemo(() => new THREE.Object3D(), []);
   const data = useMemo(() => buildParticleData(count), [count]);
@@ -57,9 +63,9 @@ function ParticleField({ count = 120, color = BRAND_TEAL }: { count?: number; co
       <meshStandardMaterial
         color={color}
         emissive={color}
-        emissiveIntensity={0.6}
+        emissiveIntensity={0.55}
         roughness={0.25}
-        metalness={0.55}
+        metalness={0.6}
         transparent
         opacity={0.72}
       />
@@ -95,7 +101,7 @@ export function Scene3D() {
   const [isVisible, setIsVisible] = useState(true);
   const [degraded, setDegraded] = useState(false);
 
-  /* Pause the render loop when scrolled out of view */
+  /* Pause the render loop when scrolled out of view — preserves battery / GPU */
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -126,13 +132,15 @@ export function Scene3D() {
         <AdaptiveDpr pixelated />
 
         <ambientLight intensity={0.25} />
-        <pointLight position={[4, 4, 4]} intensity={10} color="#00c9b1" />
+        {/* Primary violet key light */}
+        <pointLight position={[4, 4, 4]} intensity={10} color="#8B5CF6" />
+        {/* Indigo fill light */}
         <pointLight position={[-4, -3, -4]} intensity={5} color="#6366f1" />
 
-        {/* Primary teal field */}
-        <ParticleField count={120} color={BRAND_TEAL} />
+        {/* Primary violet field */}
+        <ParticleField count={100} color={BRAND_VIOLET} />
         {/* Sparse indigo accent particles */}
-        <ParticleField count={30} color={ACCENT_INDIGO} />
+        <ParticleField count={35} color={ACCENT_INDIGO} />
 
         <CameraRig />
       </Canvas>
