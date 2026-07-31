@@ -38,7 +38,7 @@ export function FeaturedProjects() {
           <SectionHeading
             eyebrow="Projects"
             title="Featured Work"
-            description="A selection of projects I've built — from full-stack ERP systems to AI-powered tools."
+            description="A selection of projects I've built — full-stack web applications from database to UI."
           />
         </motion.div>
 

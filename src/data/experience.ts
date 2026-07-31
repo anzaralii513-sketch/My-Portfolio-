@@ -5,23 +5,23 @@ export const experience: ExperienceItem[] = [
     id: "web-dev-start",
     title: "Started Web Development",
     description:
-      "Began my journey into web development — learning HTML, CSS, JavaScript, and React. Built my first full-stack projects with Node.js and MongoDB.",
+      "Wrote my first lines of code and began learning web development — HTML, CSS, and JavaScript, then TypeScript and the fundamentals of building for the web.",
     year: 2024,
     type: "milestone",
   },
   {
-    id: "ai-engineering-start",
-    title: "Started AI Engineering",
+    id: "fullstack-training",
+    title: "Full-Stack Training",
     description:
-      "Expanded into AI engineering — integrating OpenAI and Claude APIs, building LangChain pipelines, and shipping AI-powered features into production web apps.",
+      "Completed professional training in full-stack development with ASP.NET Core and Angular — building REST APIs in C# over SQL Server and component-based front-ends in Angular.",
     year: 2025,
     type: "milestone",
   },
   {
-    id: "saas-building",
-    title: "Building SaaS Applications",
+    id: "building-justchocols",
+    title: "Building JustChocols",
     description:
-      "Focused on building production-grade SaaS products — combining full-stack expertise with AI capabilities to create scalable, revenue-generating applications.",
+      "Applying full-stack skills to a real project: JustChocols, an e-commerce application with an ASP.NET Core REST API, a SQL Server database, and an Angular storefront.",
     year: 2026,
     type: "milestone",
   },

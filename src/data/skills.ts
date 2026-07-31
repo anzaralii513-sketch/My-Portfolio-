@@ -8,6 +8,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "CSS" },
       { name: "JavaScript" },
       { name: "TypeScript" },
+      { name: "Angular" },
       { name: "React" },
       { name: "Next.js" },
       { name: "Tailwind CSS" },
@@ -16,23 +17,16 @@ export const skillGroups: SkillGroup[] = [
   {
     category: "Backend",
     skills: [
-      { name: "Node.js" },
-      { name: "Express" },
+      { name: "C#" },
+      { name: "ASP.NET Core" },
+      { name: "REST APIs" },
     ],
   },
   {
     category: "Database",
     skills: [
-      { name: "MongoDB" },
-      { name: "PostgreSQL" },
-    ],
-  },
-  {
-    category: "AI",
-    skills: [
-      { name: "OpenAI API" },
-      { name: "Claude API" },
-      { name: "LangChain" },
+      { name: "SQL Server" },
+      { name: "T-SQL" },
     ],
   },
   {
@@ -40,8 +34,9 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: "Git" },
       { name: "GitHub" },
-      { name: "Docker" },
       { name: "VS Code" },
+      { name: "Visual Studio" },
+      { name: "SSMS" },
     ],
   },
 ];

@@ -154,7 +154,7 @@ export function Contact() {
             viewport={VP}
           >
             <motion.p variants={fadeUp} className="leading-relaxed text-muted-foreground">
-              I&apos;m currently available for freelance projects, part-time roles, or full-time opportunities. Whether you need a full-stack web app, an AI integration, or a SaaS MVP — let&apos;s talk.
+              I&apos;m currently looking for my first professional role, and I&apos;m open to freelance or part-time work. If you need a full-stack web application built with ASP.NET Core, Angular, or Next.js — let&apos;s talk.
             </motion.p>
 
             {/* Direct links */}
@@ -186,7 +186,9 @@ export function Contact() {
 
             {/* Social icons */}
             <motion.div variants={fadeUp} className="flex items-center gap-3">
-              {SOCIALS.map(({ href, icon: Icon, label }) => (
+              {SOCIALS
+                .filter(({ href }) => Boolean(href))
+                .map(({ href, icon: Icon, label }) => (
                 <a
                   key={label}
                   href={href}

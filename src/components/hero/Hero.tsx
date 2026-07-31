@@ -148,7 +148,7 @@ export function Hero() {
             variants={item}
             className="mb-4 font-heading text-xl font-semibold text-muted-foreground sm:text-2xl"
           >
-            AI Engineer &amp; Full Stack Developer
+            Full Stack Developer
           </motion.p>
 
           {/* Tagline */}
@@ -212,19 +212,21 @@ export function Hero() {
             >
               <GitHubIcon className="h-5 w-5" />
             </a>
-            <a
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn profile"
-              className={cn(
-                "text-muted-foreground hover:text-primary transition-colors",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded",
-                "hover:drop-shadow-[0_0_8px_var(--glow-primary)]"
-              )}
-            >
-              <LinkedInIcon className="h-5 w-5" />
-            </a>
+            {LINKEDIN_URL && (
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className={cn(
+                  "text-muted-foreground hover:text-primary transition-colors",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded",
+                  "hover:drop-shadow-[0_0_8px_var(--glow-primary)]"
+                )}
+              >
+                <LinkedInIcon className="h-5 w-5" />
+              </a>
+            )}
             <a
               href={`mailto:${EMAIL}`}
               aria-label="Send email"

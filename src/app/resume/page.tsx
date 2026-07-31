@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Resume",
-  description: `Professional résumé of ${siteConfig.author.name} — AI Engineer & Full Stack Developer.`,
+  description: `Professional résumé of ${siteConfig.author.name} — Full Stack Developer.`,
 };
 
 export default function ResumePage() {
@@ -30,7 +30,7 @@ export default function ResumePage() {
                 {siteConfig.author.name}
               </h1>
               <p className="mt-2 text-lg font-medium text-muted-foreground">
-                AI Engineer &amp; Full Stack Developer
+                Full Stack Developer
               </p>
 
               <div className="mt-4 flex flex-wrap gap-4 text-sm text-muted-foreground">
@@ -67,9 +67,9 @@ export default function ResumePage() {
 
           {/* Summary */}
           <p className="mt-8 max-w-2xl leading-relaxed text-muted-foreground border-t border-border pt-8">
-            AI Engineer and Full Stack Developer with hands-on experience building production web applications
-            and AI-powered tools. Comfortable across the full stack — from Next.js frontends and Node.js APIs
-            to LLM integrations with OpenAI and Claude. Currently building scalable SaaS products.
+            Full Stack Developer with hands-on experience building web applications with ASP.NET Core, Angular,
+            and SQL Server. Comfortable across the full stack — from Angular and Next.js frontends to RESTful
+            APIs and relational database design. Currently building JustChocols, an e-commerce application.
           </p>
         </div>
       </div>

@@ -55,7 +55,7 @@ export function Experience() {
           <SectionHeading
             eyebrow="Journey"
             title="How I Got Here"
-            description="Three years, three evolutions — from web fundamentals to AI engineering to SaaS."
+            description="From web fundamentals to full-stack development."
           />
         </motion.div>
 

@@ -83,7 +83,7 @@ export default function Image() {
             letterSpacing: "0.01em",
           }}
         >
-          AI Engineer &amp; Full Stack Developer
+          Full Stack Developer
         </div>
 
         {/* Tagline */}

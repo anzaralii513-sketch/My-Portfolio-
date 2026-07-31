@@ -4,7 +4,7 @@ import { ProjectsGrid } from "@/components/projects/ProjectsGrid";
 export const metadata: Metadata = {
   title: "Projects | Anzar Ali",
   description:
-    "All projects by Anzar Ali — full-stack web apps, AI integrations, and developer tools. Filter by category or search by keyword.",
+    "All projects by Anzar Ali — full-stack web applications built with ASP.NET Core, Angular, and Next.js. Filter by category or search by keyword.",
 };
 
 export default function ProjectsPage() {

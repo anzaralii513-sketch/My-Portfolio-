@@ -57,7 +57,6 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     images: [siteConfig.ogImage],
-    creator: "@anzarali", // TODO: Anzar — update with your Twitter handle
   },
   robots: {
     index: true,
@@ -87,12 +86,12 @@ const personJsonLd = {
   name: siteConfig.author.name,
   url: siteConfig.url,
   email: siteConfig.author.email,
-  jobTitle: "AI Engineer & Full Stack Developer",
+  jobTitle: "Full Stack Developer",
   description: siteConfig.description,
   sameAs: [
     siteConfig.links.github,
     siteConfig.links.linkedin,
-  ],
+  ].filter(Boolean),
 };
 
 export default function RootLayout({

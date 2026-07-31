@@ -1,6 +1,6 @@
 # Anzar Ali — Portfolio
 
-Personal portfolio and blog for **Anzar Ali** — AI Engineer & Full Stack Developer.
+Personal portfolio and blog for **Anzar Ali** — Full Stack Developer.
 
 Built with Next.js 16, TypeScript, Tailwind CSS v4, shadcn/ui, Framer Motion, and React Three Fiber.
 
@@ -105,7 +105,6 @@ Replace placeholder values before deploying:
 | `src/data/education.ts` | Real institution name, degree, dates |
 | `src/data/certifications.ts` | Real certifications and credential URLs |
 | `src/data/projects.ts` | Real GitHub + live URLs |
-| `src/app/layout.tsx` | Twitter handle in the `twitter.creator` metadata field |
 | `public/resume.pdf` | Your actual CV — powers the Download CV button |
 | `public/og-image.png` | Fallback OG image (1200×630 px) |
 

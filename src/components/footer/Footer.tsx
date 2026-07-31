@@ -62,7 +62,9 @@ export function Footer() {
 
           {/* Social links — glass pill buttons */}
           <ul className="flex items-center gap-2" role="list" aria-label="Social links">
-            {socialLinks.map(({ href, label, Icon }) => (
+            {socialLinks
+              .filter(({ href }) => Boolean(href))
+              .map(({ href, label, Icon }) => (
               <li key={label}>
                 <a
                   href={href}

@@ -23,9 +23,12 @@ const VP   = { once: true, margin: "-60px" as const };
 export function Skills() {
   const reduced = useReducedMotion();
 
-  /* Split skills across two marquee rows for the opposing-direction effect */
-  const row1 = [...skillGroups[0].skills, ...skillGroups[1].skills];          // Frontend + Backend
-  const row2 = [...skillGroups[2].skills, ...skillGroups[3].skills, ...skillGroups[4].skills]; // DB + AI + Tools
+  /* Split skills across two marquee rows for the opposing-direction effect.
+     Derived from the actual groups so it adapts to however many exist. */
+  const allSkills = skillGroups.flatMap((g) => g.skills);
+  const splitAt   = Math.ceil(allSkills.length / 2);
+  const row1      = allSkills.slice(0, splitAt);
+  const row2      = allSkills.slice(splitAt);
 
   /* ── Framer Motion variants ── */
   const heading: Variants = reduced
@@ -62,7 +65,7 @@ export function Skills() {
           <SectionHeading
             eyebrow="Skills"
             title="What I Work With"
-            description="A focused toolkit built for shipping quality products — from pixel-perfect frontends to intelligent AI backends."
+            description="A focused toolkit built for shipping quality products — from pixel-perfect frontends to solid, well-structured backends."
           />
         </motion.div>
 

@@ -6,16 +6,16 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 
 /* ── Content (data unchanged) ── */
 const BIO: string[] = [
-  "I'm Anzar Ali — an AI Engineer and Full Stack Developer who went from writing first lines of code in 2024 to shipping production AI-powered applications today.",
-  "I started with web fundamentals and progressed quickly through React, Next.js, and Node.js, building full-stack projects with real databases and REST APIs. In 2025 I expanded into AI engineering — integrating OpenAI and Claude APIs, building LangChain-powered retrieval pipelines, and putting AI to work on problems real users care about.",
-  "Today I'm focused on building scalable SaaS products: combining solid full-stack engineering with intelligent AI capabilities to create things people pay for.",
+  "I'm Anzar Ali — a Full Stack Developer based in Pakistan. I started coding in 2024 and completed professional training in Full-Stack Development with ASP.NET Core and Angular in late 2025.",
+  "I'm currently building JustChocols, an e-commerce application with an ASP.NET Core REST API, a SQL Server database, and an Angular storefront. Alongside it, I work with TypeScript, React, and Next.js — this portfolio is built on Next.js 16 with a performance-conscious 3D hero and a working contact pipeline.",
+  "I'm looking for my first professional role where I can contribute to a real product and keep growing alongside an experienced team.",
 ];
 
 const INFO_ROWS: { label: string; value: string }[] = [
-  { label: "started",  value: "2024"           },
-  { label: "focus",    value: "Full Stack + AI" },
-  { label: "building", value: "SaaS products"   },
-  { label: "status",   value: "Available"       },
+  { label: "started",  value: "2024"                     },
+  { label: "focus",    value: "Full Stack Development"    },
+  { label: "building", value: "JustChocols (e-commerce)" },
+  { label: "status",   value: "Available"                },
 ];
 
 const EASE: [number, number, number, number] = [0.21, 0.45, 0.15, 1.0];
@@ -60,7 +60,7 @@ export function About() {
           <SectionHeading
             eyebrow="About Me"
             title="Who I Am"
-            description="A developer who loves building things at the intersection of great web engineering and intelligent AI."
+            description="A developer who loves building well-engineered web applications, end to end."
             align="left"
           />
         </motion.div>
